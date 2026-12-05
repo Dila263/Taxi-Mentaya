@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taxi Mentaya Seberang – Pesan Klotok Penyeberangan Sampit</title>
+  <meta name="description" content="Pesan klotok penyeberangan reguler, paket PP Bandara, dan paket singgah kuliner di Sungai Mentaya, Sampit.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛶</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#pesan">Langsung ke pemesanan</a>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#beranda"><span aria-hidden="true">🛶</span> Taxi Mentaya</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">☰</button>
+      <nav id="menu" class="menu">
+        <a href="#layanan">Layanan</a>
+        <a href="#antrean">Antrean Giliran</a>
+        <a href="#cara">Cara Pesan</a>
+        <a class="btn small" href="#pesan">Pesan Sekarang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Seberangi Sungai Mentaya tanpa repot cari pengemudi.</h1>
+          <p class="lead">Pesan klotok resmi Persatuan Taxi Mentaya Seberang dari HP. Sekitar 80 klotok jalan sesuai giliran, tarif jelas, bukti pesanan lewat WhatsApp.</p>
+          <div class="chips">
+            <span>Rp 5.000/orang</span><span>Min. 3 penumpang</span><span>Buka 24 jam</span>
+          </div>
+        </div>
+
+        <form class="card book" id="pesan" novalidate>
+          <h2>Pesan klotok</h2>
+          <label>Layanan
+            <select id="layanan-pilih" required>
+              <option value="reguler">Penyeberangan reguler</option>
+              <option value="bandara">Paket PP Icon Jelawat – Bandara</option>
+              <option value="kuliner">Paket singgah kuliner</option>
+            </select>
+          </label>
+          <p class="pilih" id="pilih" hidden><span id="pilih-teks"></span> <button type="button" id="hapus-pilih">Hapus pilihan</button></p>
+          <div class="two">
+            <label>Nama pemesan
+              <input id="nama" type="text" autocomplete="name" required>
+            </label>
+            <label>Nomor WhatsApp
+              <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
+            </label>
+          </div>
+          <div class="two">
+            <label>Jumlah penumpang
+              <input id="jumlah" type="number" min="3" value="3" required>
+            </label>
+            <label>Jam berangkat
+              <input id="jam" type="time" value="08:00" required>
+            </label>
+          </div>
+          <label>Metode pembayaran
+            <select id="bayar">
+              <option>Tunai di dermaga</option>
+              <option>Transfer bank</option>
+              <option>E-wallet</option>
+            </select>
+          </label>
+          <div class="total" aria-live="polite">
+            <span>Perkiraan total</span><strong id="total">Rp 15.000</strong>
+          </div>
+          <p class="err" id="err" role="alert" hidden></p>
+          <button class="btn" type="submit">Kirim pesanan</button>
+          <div class="done" id="done" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="layanan" class="sec">
+      <div class="wrap">
+        <h2>Pilih layanan sesuai perjalananmu</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Penyeberangan reguler</h3>
+            <p>Naik klotok antar sisi Sungai Mentaya. Cukup berkelompok minimal 3 orang.</p>
+            <p class="price">Rp 5.000 <small>/orang</small></p>
+            <button class="btn small" type="button" data-pesan="reguler">Pesan layanan ini</button>
+          </article>
+          <article class="card">
+            <h3>Paket PP Icon Jelawat – Bandara</h3>
+            <p>Pulang-pergi dari Icon Jelawat Sampit ke bandara, dijemput klotok sesuai giliran.</p>
+            <p class="price muted">Tarif dikonfirmasi pengurus</p>
+            <button class="btn small" type="button" data-pesan="bandara">Pesan layanan ini</button>
+          </article>
+          <article class="card">
+            <h3>Paket singgah kuliner</h3>
+            <p>Mampir ke rumah makan tepi sungai di tengah perjalanan, bisa ditambah saat memesan.</p>
+            <p class="price muted">Tarif dikonfirmasi pengurus</p>
+            <button class="btn small" type="button" data-pesan="kuliner">Pesan layanan ini</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="antrean" class="sec alt">
+      <div class="wrap">
+        <h2>Antrean giliran klotok</h2>
+        <p class="note">Data contoh untuk demo. Pada sistem asli, data diatur pengurus persatuan.</p>
+        <div class="tools">
+          <input id="cari" type="search" placeholder="Cari nomor lambung atau nama klotok" aria-label="Cari klotok">
+          <select id="filter" aria-label="Filter status">
+            <option value="">Semua status</option>
+            <option>Siap jalan</option>
+            <option>Menunggu</option>
+            <option>Berlayar</option>
+            <option>Istirahat</option>
+          </select>
+        </div>
+        <div class="grid" id="daftar" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="cara" class="sec">
+      <div class="wrap">
+        <h2>Cara memesan</h2>
+        <ol class="steps">
+          <li><b>Pilih layanan</b> dan isi jumlah penumpang (minimal 3 untuk reguler).</li>
+          <li><b>Lengkapi data</b>: nama, nomor WhatsApp, jam berangkat, dan cara bayar.</li>
+          <li><b>Kirim pesanan</b> lalu simpan nomor tiket yang muncul.</li>
+          <li><b>Datang ke dermaga</b>. Pengemudi bertugas menerima notifikasi dan siap berangkat.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><b>Persatuan Taxi Mentaya Seberang</b> · Sampit, Kotawaringin Timur</p>
+      <p class="small">SKPL-TMS01 · Kelompok 5 Sistem Informasi, Universitas Darwan Ali</p>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-judul">
+    <div class="dlg-head">
+      <h3 id="detail-judul"></h3>
+      <button type="button" class="x" id="detail-tutup" aria-label="Tutup detail">✕</button>
+    </div>
+    <div id="detail-isi"></div>
+    <p class="note" id="detail-info"></p>
+    <div class="dlg-act">
+      <button type="button" class="btn" id="detail-pesan">Pesan klotok ini</button>
+      <button type="button" class="btn ghost" id="detail-batal">Tutup</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
